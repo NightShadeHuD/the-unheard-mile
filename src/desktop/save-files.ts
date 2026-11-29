@@ -88,32 +88,15 @@ export async function syncSaveDirectory(
   files: SaveFileSystem,
   path: string,
 ): Promise<void> {
-  let directory;
+  const directory = await files.open(path, "r");
   try {
-    directory = await files.open(path, "r");
+    await directory.sync();
   } catch (error) {
     const code = errorCode(error);
-    // Windows does not expose a Node directory handle suitable for fsync.
-    if (
-      process.platform === "win32" &&
-      (code === "EACCES" || code === "EPERM" || code === "EISDIR")
-    )
-      return;
-    throw error;
-  }
-  try {
-    try {
-      await directory.sync();
-    } catch (error) {
-      const code = errorCode(error);
-      if (
-        code !== "EINVAL" &&
-        code !== "ENOSYS" &&
-        code !== "ENOTSUP" &&
-        code !== "EOPNOTSUPP"
-      )
-        throw error;
-    }
+    // Windows can open a directory but refuse to flush it. In that case
+    // rely on the rename; the temporary file was flushed separately.
+    if (process.platform !== "win32" || (code !== "EPERM" && code !== "EISDIR"))
+      throw error;
   } finally {
     await directory.close();
   }

@@ -6,6 +6,7 @@
 - Limit each CI verification job to 15 minutes.
 - Add the deterministic headless earhouse chapter through both Stencils, the Understep–Windowline Span Chart, and the Dispatcher acknowledgement from both banks.
 - Add exact pacing traces, bounded replay slices, and the pinned verification toolchain with independent one-tick oracle and pacing fixtures.
+- Allow Windows saves when directory fsync is unsupported, without skipping the temporary-file flush or other directory errors.
 - Add the v1 Node save codecs, portable import and export limits, and atomic two-slot recovery. Clarify the simulation's borrowed readonly references.
 - Add Node desktop authority for durable commands and retry, active checkpoints, bounded absence replay, lifecycle hooks, and confirmed portable import.
 - Add the local Electron chapter with sandboxed projection-driven controls, a transcript, exchange previews and native save menus.

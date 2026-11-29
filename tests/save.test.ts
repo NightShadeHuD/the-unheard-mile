@@ -41,7 +41,7 @@ import type {
   Migration,
   SaveSnapshot,
 } from "../src/desktop/save-codec.js";
-import { nodeSaveFiles } from "../src/desktop/save-files.js";
+import { nodeSaveFiles, syncSaveDirectory } from "../src/desktop/save-files.js";
 import type { SaveFileSystem } from "../src/desktop/save-files.js";
 import { readPortableSave, SaveStore } from "../src/desktop/save-store.js";
 import { spanTick, tutorialSchedule } from "../src/tools/pacing.js";
@@ -104,6 +104,23 @@ async function fixture(t: TestContext): Promise<string> {
 
 function failure(code: string): Error {
   return Object.assign(new Error(`Injected ${code}`), { code });
+}
+
+function directoryHandle(sync: () => void, close: () => void = () => {}) {
+  const unexpected = async (): Promise<never> => {
+    throw new Error("Unexpected directory operation");
+  };
+  return {
+    stat: unexpected,
+    read: unexpected,
+    writeFile: unexpected,
+    async sync() {
+      sync();
+    },
+    async close() {
+      close();
+    },
+  };
 }
 
 test("v1 request, state, and reply/projection DTOs keep 1,024-digit values exact", () => {
@@ -1233,6 +1250,43 @@ test("temp write/sync faults leave active state and slots unchanged, with no sta
   }
 });
 
+test("only Windows directory flushes tolerate EPERM and EISDIR", async () => {
+  for (const code of ["EPERM", "EISDIR", "EACCES", "EINVAL", "EIO"]) {
+    const error = failure(code);
+    let closed = false;
+    const files: SaveFileSystem = {
+      ...nodeSaveFiles,
+      async open() {
+        return directoryHandle(
+          () => {
+            throw error;
+          },
+          () => {
+            closed = true;
+          },
+        );
+      },
+    };
+    const flush = syncSaveDirectory(files, "profile");
+    if (process.platform === "win32" && (code === "EPERM" || code === "EISDIR"))
+      await flush;
+    else await assert.rejects(flush, (cause) => cause === error);
+    assert.equal(closed, true, code);
+  }
+
+  const error = failure("EPERM");
+  const files: SaveFileSystem = {
+    ...nodeSaveFiles,
+    async open() {
+      throw error;
+    },
+  };
+  await assert.rejects(
+    syncSaveDirectory(files, "profile"),
+    (cause) => cause === error,
+  );
+});
+
 test("ambiguous rename is adjudicated by both slots; an unconfirmable directory sync suspends writes", async (t) => {
   for (const stage of [
     "beforeRename",
@@ -1242,6 +1296,7 @@ test("ambiguous rename is adjudicated by both slots; an unconfirmable directory 
     "readAfterRename",
   ] as const) {
     const path = await fixture(t);
+    const directory = await nodeSaveFiles.realpath(path);
     const first = encodeSave(snapshot(1n, at(860n)), "local").bytes;
     await writeFile(pathA(path), first);
     let visible = false;
@@ -1264,23 +1319,17 @@ test("ambiguous rename is adjudicated by both slots; an unconfirmable directory 
           file.endsWith("profile-b.ctsave")
         )
           throw failure("EIO");
-        const handle = await nodeSaveFiles.open(file, flags, mode);
-        if (flags !== "r" || !replacing) return handle;
-        return {
-          stat: () => handle.stat(),
-          close: () => handle.close(),
-          read: (...args) => handle.read(...args),
-          writeFile: (bytes) => handle.writeFile(bytes),
-          async sync() {
-            syncAttempts++;
-            if (
-              stage === "syncAlways" ||
-              (stage === "syncOnce" && syncAttempts === 1)
-            )
-              throw failure("EIO");
-            return handle.sync();
-          },
-        };
+        if (file !== directory || flags !== "r")
+          return nodeSaveFiles.open(file, flags, mode);
+        return directoryHandle(() => {
+          if (!replacing) return;
+          syncAttempts++;
+          if (
+            stage === "syncAlways" ||
+            (stage === "syncOnce" && syncAttempts === 1)
+          )
+            throw failure("EIO");
+        });
       },
     };
     const store = await SaveStore.open(path, files);
