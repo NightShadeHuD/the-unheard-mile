@@ -5,7 +5,8 @@ The old process rules, ledger and amendments are kept in studio/archive/ for ref
 ## Authority and scope
 
 The approved Phase 1 proposal is the creative, technical and delivery brief.
-No push, fetch, release or other remote action without explicit user authorization. Never store credentials or player data.
+This repository is public on GitHub (NightShadeHuD/the-unheard-mile). After a job's PASS, commit and push to main; CI must pass on all three systems. Before every push, run the step-1 privacy scan on what is being pushed; commits use only the noreply address. No releases, tags or other remote actions without the owner's say-so.
+Never store credentials or player data.
 
 ## Code and experience
 
@@ -25,7 +26,8 @@ When to stop and ask me
 - At the end of each milestone: tell me exactly how to play it (one command and what to press). I play it. The bar is that I want to keep playing.
 - A second FAIL on one job.
 - Two parts of the proposal that contradict each other, or a rule that cannot work: list them, do not invent a fix.
-- Anything remote (push, fetch, release) or anything that installs or adds to the machine.
+- A release or tag, or any remote action other than pushing to main
+- Anything that installs or adds to the machine.
 Otherwise keep going: finishing one job means starting the next.
 
 How work is run

@@ -4,6 +4,7 @@
 
 - Verify pushes and pull requests to main on Linux, macOS and Windows with consistent LF checkouts.
 - Limit each CI verification job to 15 minutes.
+- Document the privacy scan, noreply commits and passing three-platform CI required for public main.
 - Add the deterministic headless earhouse chapter through both Stencils, the Understep–Windowline Span Chart, and the Dispatcher acknowledgement from both banks.
 - Add exact pacing traces, bounded replay slices, and the pinned verification toolchain with independent one-tick oracle and pacing fixtures.
 - Allow Windows saves when directory fsync is unsupported, without skipping the temporary-file flush or other directory errors.
