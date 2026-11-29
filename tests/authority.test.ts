@@ -259,12 +259,24 @@ function fault() {
   return Object.assign(new Error("injected EIO"), { code: "EIO" });
 }
 
+function enteredBeforeCompletion<T>(
+  entered: Promise<T>,
+  operation: Promise<HostUpdate>,
+): Promise<T> {
+  return Promise.race([
+    entered,
+    operation.then(({ kind }) =>
+      assert.fail(`Operation finished (${kind}) before reaching its test gate`),
+    ),
+  ]);
+}
+
 test("queued suspend and resume survive a paused startup checkpoint", async (t) => {
   const path = await profile(t);
   const clock = new Clock();
   const seed = await SaveStore.open(path);
   const state = chartAt(1060n);
-  await seed.install({
+  const seeded = await seed.install({
     state,
     revision: 1n,
     commandFenceRevision: 1n,
@@ -272,6 +284,7 @@ test("queued suspend and resume survive a paused startup checkpoint", async (t) 
     savedAtUnixMs: clock.unixMs,
     carryMs: 0,
   });
+  assert.equal(seeded.kind, "committed");
   const entered = Promise.withResolvers<void>();
   const release = Promise.withResolvers<void>();
   let writes = 0;
@@ -288,30 +301,38 @@ test("queued suspend and resume survive a paused startup checkpoint", async (t) 
   const host = await DesktopAuthority.open(path, { clock, files });
   clock.step(250n);
   const startup = host.start();
-  await entered.promise;
-  assert.equal(host.read(), null);
-  clock.step(250n);
-  const suspended = host.suspend();
-  // Monotonic delay while asleep is not online play; UTC advances only 750 ms.
-  clock.monotonicMs += 10_000n;
-  clock.unixMs += 750n;
-  const resumed = host.resume();
-  assert.equal(
-    (await host.command(request(1, 1n, listen))).reply.reason,
-    "saveUnavailable",
-  );
-  release.resolve();
-  const started = published(await startup);
-  assert.equal(started.absence?.creditedMs, 250n);
-  assert.equal(started.view.projection.tick, 1061n);
-  assert.equal(published(await suspended).view.projection.tick, 1062n);
-  const final = published(await resumed);
-  assert.equal(final.absence?.creditedMs, 750n);
-  assert.equal(final.view.projection.tick, 1065n);
-  assert.equal(final.view.projection.journal.acknowledged, true);
-  assert.equal(final.absence?.arrivals.windowline, 1n);
-  assert.equal((await durable(path)).state.tick, 1065n);
-  assert.equal((await host.resume()).kind, "idle");
+  const pending = [startup];
+  try {
+    await enteredBeforeCompletion(entered.promise, startup);
+    assert.equal(host.read(), null);
+    clock.step(250n);
+    const suspended = host.suspend();
+    pending.push(suspended);
+    // Monotonic delay while asleep is not online play; UTC advances only 750 ms.
+    clock.monotonicMs += 10_000n;
+    clock.unixMs += 750n;
+    const resumed = host.resume();
+    pending.push(resumed);
+    assert.equal(
+      (await host.command(request(1, 1n, listen))).reply.reason,
+      "saveUnavailable",
+    );
+    release.resolve();
+    const started = published(await startup);
+    assert.equal(started.absence?.creditedMs, 250n);
+    assert.equal(started.view.projection.tick, 1061n);
+    assert.equal(published(await suspended).view.projection.tick, 1062n);
+    const final = published(await resumed);
+    assert.equal(final.absence?.creditedMs, 750n);
+    assert.equal(final.view.projection.tick, 1065n);
+    assert.equal(final.view.projection.journal.acknowledged, true);
+    assert.equal(final.absence?.arrivals.windowline, 1n);
+    assert.equal((await durable(path)).state.tick, 1065n);
+    assert.equal((await host.resume()).kind, "idle");
+  } finally {
+    release.resolve();
+    await Promise.allSettled(pending);
+  }
 });
 
 test("a failed suspend flush replays from disk, not the already visible suffix", async (t) => {
@@ -458,13 +479,21 @@ test("import holds the foreground, confirms inspected bytes, and resets local cl
     entered.resolve();
     return confirm.promise;
   });
-  await entered.promise;
-  clock.step(16_249n);
-  assert.equal((await host.poll()).kind, "busy");
-  assert.equal((await host.command(request(2, 2n, fit))).reply.reason, "busy");
-  await writeFile(input, "replaced after inspection");
-  confirm.resolve(true);
-  assert.equal(published(await importing).view.projection.tick, state.tick);
+  try {
+    await enteredBeforeCompletion(entered.promise, importing);
+    clock.step(16_249n);
+    assert.equal((await host.poll()).kind, "busy");
+    assert.equal(
+      (await host.command(request(2, 2n, fit))).reply.reason,
+      "busy",
+    );
+    await writeFile(input, "replaced after inspection");
+    confirm.resolve(true);
+    assert.equal(published(await importing).view.projection.tick, state.tick);
+  } finally {
+    confirm.resolve(false);
+    await Promise.allSettled([importing]);
+  }
   const newSave = await durable(path);
   assert.equal(newSave.revision, 3n);
   assert.equal(newSave.commandFenceRevision, 3n);
@@ -491,10 +520,15 @@ test("import holds the foreground, confirms inspected bytes, and resets local cl
     waiting.resolve(signal);
     return late.promise;
   });
-  const signal = await waiting.promise;
-  published(await host.suspend());
-  assert.equal(signal.aborted, true);
-  assert.equal((await interrupted).kind, "cancelled");
-  late.resolve(true);
-  assert.equal((await durable(path)).commandFenceRevision, 3n);
+  try {
+    const signal = await enteredBeforeCompletion(waiting.promise, interrupted);
+    published(await host.suspend());
+    assert.equal(signal.aborted, true);
+    assert.equal((await interrupted).kind, "cancelled");
+    late.resolve(true);
+    assert.equal((await durable(path)).commandFenceRevision, 3n);
+  } finally {
+    late.resolve(false);
+    await Promise.allSettled([interrupted]);
+  }
 });

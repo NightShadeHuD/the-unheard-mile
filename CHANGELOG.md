@@ -9,6 +9,7 @@
 - Allow Windows saves when directory fsync is unsupported, without skipping the temporary-file flush or other directory errors.
 - Add the v1 Node save codecs, portable import and export limits, and atomic two-slot recovery. Clarify the simulation's borrowed readonly references.
 - Add Node desktop authority for durable commands and retry, active checkpoints, bounded absence replay, lifecycle hooks, and confirmed portable import.
+- Release paused checkpoint and import test fixtures even when an assertion fails, and fail promptly if an operation never reaches its test gate.
 - Add the local Electron chapter with sandboxed projection-driven controls, a transcript, exchange previews and native save menus.
 - Add an original projection-driven opening atlas for Listen → Fit a Reed, retaining the semantic transcript and controls; this is not final chapter art or audio.
 - Make the opening and chapter shell fit compact Mac viewports with a responsive, accessible layout.
