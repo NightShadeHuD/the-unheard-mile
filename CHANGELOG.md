@@ -15,3 +15,4 @@
 - Add an original projection-driven opening atlas for Listen → Fit a Reed, retaining the semantic transcript and controls; this is not final chapter art or audio.
 - Make the opening and chapter shell fit compact Mac viewports with a responsive, accessible layout.
 - Replace the pre-commit review process with one independent review per job and archive the old records and amendments.
+- Replace the studio queue with the current product checkpoint and next milestone.
