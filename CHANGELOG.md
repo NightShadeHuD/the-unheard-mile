@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Verify pushes and pull requests to main on Linux, macOS and Windows with consistent LF checkouts.
+- Limit each CI verification job to 15 minutes.
 - Add the deterministic headless earhouse chapter through both Stencils, the Understep–Windowline Span Chart, and the Dispatcher acknowledgement from both banks.
 - Add exact pacing traces, bounded replay slices, and the pinned verification toolchain with independent one-tick oracle and pacing fixtures.
 - Add the v1 Node save codecs, portable import and export limits, and atomic two-slot recovery. Clarify the simulation's borrowed readonly references.
