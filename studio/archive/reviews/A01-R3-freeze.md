@@ -1,0 +1,9 @@
+# A01-R3 — author freeze
+
+Registration: `studio/reviews/A01-R3-registration.md`. Scope: `src/renderer/chapter.css`, `src/renderer/index.html` only. Frozen SHA-256: chapter.css `0bff98470c5561d202192b7bc090d7e13fa69c208e4e78405d81c658fd550f13`; index.html `d2e53eea2236b235b3f2ab6c7e69e63b194ee4d1d707e5437845092fcdc37a86`. Recipe: `shasum -a 256` on each listed file.
+
+Checks after final edit: `npm run build && npm test` passed; build succeeded and 43/43 tests passed (output `local://48.log`). Actual Electron 45.5.0 ran against an isolated profile legally written using `SaveStore.install` and `encodeSave` on a state advanced from `initialState()` by the existing `tutorialSchedule` golden commands; state tick 1065, both dispatcher proof bits true. At 920×808 CSS, document and body were 920×808 with no scroll. At 1280×720, document and body were 1280×720 with no scroll; two-column grid used 1168px width, work column 701.6px wide. The removed wide three-track rule no longer reduces action space.
+
+Compact dialog check used a second isolated golden-schedule profile at the preview stage, with existing Stencil and Span preview controls exposed. At 460×404, both preview dialogs opened through their actual controls; Back received initial focus. For Span, dialog rect was x=17.5,y=23.4,w=425,h=357.2, entirely inside viewport; confirm rect x=34.5,y=326.4,w=139.7,h=37.2 and Back x=182.2,y=326.4,w=60.1,h=37.2, both within viewport with 37px-high targets. Preview content had its own visible scrollbar while actions remained in view. Back dismissed the dialog and returned focus to its invoking preview control. Both confirm buttons were disabled in this fixture (insufficient resources), so an enabled-confirm activation was not exercised; geometry and keyboard focus were observed. Native zoom beyond CSS viewport emulation was not tested.
+
+No QA, grade, commit, release or later work performed. Prior R2 evidence unchanged.

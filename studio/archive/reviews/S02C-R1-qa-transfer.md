@@ -1,0 +1,3 @@
+# S02C-R1 — QA transfer
+
+Director authorizes one serial QA pass under G02. [Systems author](S02C-R1-handoff.md) `openai-codex/gpt-6.2-sol` transfers sole R1 ownership to pinned independent QA `openai-codex/gpt-6.2-astra`, low thinking, with required completed runtime proof. Reserve root verify, read-only inputs and installed tools, generated outputs and receipt appends exclusively. Bind `f7be5f5a06fb835d2d1964c342506baf451652ebff08b4c1d30445f4167f95eb` before/after one offline `npm run verify`; bind author UI transcript separately without rerunning removed smoke. Review startup/lifecycle ordering and bounded evidence. Preserve exact report and actual check/provenance. No frozen edit, install, Git, network, overlap or grade audit; hold for inspection.

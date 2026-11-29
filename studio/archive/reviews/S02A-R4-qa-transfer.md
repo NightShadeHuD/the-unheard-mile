@@ -1,0 +1,5 @@
+# S02A-R4 — Independent QA registration
+
+Director authorized one serial pass under [G02](G02-activation.md). Sole ownership transfers from Systems `openai-codex/gpt-6.2-sol` ([author freeze](S02A-R4-handoff.md)) to independent QA pinned `openai-codex/gpt-6.2-astra` with low thinking; completed runtime identity must match and differ from author. No overlap or locality claim.
+
+Bind payload `8776f4843ad12e8c1d4a5a1a67b9fbd6dad8c88708c692e5558eb4b75cbd6ccb` before and after one independently executed offline `npm run verify` under installed Node 24. Reserve root verify, immutable input reads, existing toolchain read-only, generated dist/test fixtures, npm logs and evidence appends. Assess the prior R3 finding and actual R4 proof, focusing on necessary contradictions and reachable positives, not reconstructing unique history. Record exact report, event-correlated check and runtime provenance. No project edits beyond normal generated verification outputs, installs, Git, project network or grade audit. Hold for director inspection.

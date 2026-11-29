@@ -1,0 +1,7 @@
+# S02A-R2-QA — Registration and ownership transfer
+
+After inspection the director authorizes one independent QA pass on the [R2 freeze](S02A-R2-handoff.md). Under [G02](G02-activation.md), the [R2 Systems author](S02A-R2-registration.md), `openai-codex/gpt-6.2-sol` (actual runtime), transfers sole ownership to independent QA, pinned `openai-codex/gpt-6.2-astra`. Require the matching distinct completed runtime identity. Execute alone without a route-locality claim. Preserve [R1 QA evidence](S02A-R1-qa-provenance.md) unchanged.
+
+Review twelve-file payload SHA-256 `975ff0d21a54e91a33910549a45b3a62132707710286136a79f45b5c067675bf` against approved Phase 1 §4 and the registered Node persistence scope. Test the three R1 repairs, latest-command phase constraints for actually reachable accepted states, fault and cap evidence, without requiring a unique history unavailable in v1. No later proof is waived.
+
+Reserve exclusively the root verify gate and source/test/config inputs, installed Node/npm/dependencies read-only, generated `dist/` and save fixtures, npm local logs and QA receipt appends. The reviewer itself runs the handoff manifest before and after `npm run verify` under installed Node 24, with no other shell activity. Record correlated actual command, output and exits in `S02A-R2-qa-local-checks.md`, exact report in `S02A-R2-qa-report.md`, and trusted runtime, hashes and disposition in `S02A-R2-qa-provenance.md`. No edits, installs, Git, project remote activity, concurrent work or grade audit. Hold for director inspection on every outcome.

@@ -1,0 +1,5 @@
+# MAC-FIRST — QA provenance and hold
+
+Candidate digest: `0961ab4964df5784d46fb713c0f360875736e6022ebc7c8e3243262695be3e45`. QA route: `omp -p --mode json --no-session --no-tools --no-extensions --no-skills --no-rules --no-context-files --no-title --no-judge --no-spotlight --no-prewalk --offline --thinking low --model openai-codex/gpt-6.2-astra`; process exit 0, completed assistant event `message.provider=openai-codex`, `message.model=gpt-6.2-astra`, stop reason `stop`, no tools. QA report [exact bytes](MAC-FIRST-qa-report.md), SHA-256 `03e3c564a9946f1236c6332eba134e3428344b38f81737d451047f833a3cfc10`.
+
+The response failed: it did not have ledger rubric dimensions, registration/handoff identity fields or candidate contents in model context, and concluded digest binding and hard-failure clearance were insufficient. It awarded 0/100 and explicitly withheld CTO handoff. Do not start grade or Vision pass; request re-review only with full registration, handoff, ledger rubric and exact candidate context. No activation or next work.

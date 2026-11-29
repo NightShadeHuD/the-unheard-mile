@@ -1,0 +1,29 @@
+# The Coast Beneath Our Tongues — repository rules
+
+## Authority and scope
+
+The approved Phase 1 proposal is the creative, technical and delivery brief; §5 governs execution. Start at `studio/QUEUE.md` and follow `studio/reviews/README.md`. Register scope, proof and owners **before** any durable action, including evidence capture, specifications, code, tests, grades, Git, or release. Use the original global one-active-pass rule until the [G02 scheduling amendment](studio/OPERATING-AMENDMENT-G02.md) has completed static checks, independent QA, independent grade/sign-off and separate director activation on the exact frozen digest. No draft policy changes current authority.
+
+Once activated, G02 changes only scheduling and ownership: one owner and one active pass per artifact; only verified hosted passes with cleared dependencies and compatible declared resource reservations may overlap. Local inference runs alone, and unknown routes get no hosted concurrency. Operations serializes shared actions and exact gate checkpoints as specified in G02. Freeze before QA, finish QA before independent grade/sign-off, and never edit a patch you are reviewing. Operations halts on a missing dependency, proof, authorization or independent reviewer; scope and review precedence do not change.
+
+Phase 1 approval and the exact user-provided origin are prerequisites for local Git setup. Local setup is not a commit and does not authorize contacting the remote. No push, fetch, release or other remote action without explicit user authorization. Never store credentials or player data in the ledger.
+
+## Code and experience
+
+Prefer correctness, simple maintainable code, and precision: no avoidable allocation, copying or computation; no speculative abstraction, silent failure, stubs or fake verification. Pin the approved strict TypeScript, Node 24 and npm lockfile toolchain. `src/core/` is the only simulation and has no platform or renderer dependencies. Keep deterministic tick order and exact integer resource math; test state, ordering and rejection paths. Electron main alone writes saves; the renderer uses a read-only projection and typed intents. Enforce isolation, package and prove on native targets, and follow the approved stack and distribution policy.
+
+Preserve canon and use clear names that describe a choice or consequence. Ban evasive euphemisms and euphemistic renames of rejected concepts; do not recycle worn idle-game themes or generic prestige jargon in place of the approved coastal story and vocabulary. Player-facing names for exchanges are **Press a Stencil**, **Sound the Span** and **Revoice the Coast**. Echoes are signal, not people. Keep the experience legible without color, motion, audio or a pointer. The Vision Guardian may veto weak or unclear experience regardless of technical grade.
+
+## Evidence and review
+
+Use the role skills in `.omp/skills/`. A behavior handoff names the starting state or fixture, inputs, expected observable outcome and exact repeatable check or packaged trace. A green general suite does not replace changed-behavior proof. Check the smallest relevant scope first. Distinguish observations from hypotheses and unrun work; do not claim playtest, platform or performance goals before the required evidence exists.
+
+Author → independent QA → independent grade audit and sign-off. Use provider/model from trusted runtime metadata, not aliases, request arguments or model prose. Defaults are author `openai-codex/gpt-6.2-sol`, QA `openai-codex/gpt-6.2-astra`, independent grade/sign-off `openai-codex/gpt-6.1-sol`. Operations may reassign a role only to a verified, pinned, distinct nonauthor model; otherwise stop. The grade auditor tests the grade against the exact report and artifact and does not issue a replacement score. Follow the shared rubric and receipt requirements; changes to approved evidence or the frozen candidate invalidate the affected approvals.
+
+## Pre-commit gate — including the first commit
+
+1. Register the atomic commit candidate and freeze the exact patch, tests, included notes, scope and SHA-256, plus the exact proposed subject and body. Submit required targeted behavior proof. Nothing outside the reviewed patch may enter the commit.
+2. On the frozen revision, independent QA reruns designated checks and the complete root `npm run verify` with the pinned toolchain (`npm ci` or the approved cached inputs). The gate is fail-fast in this order: `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test`, `npm run test:pacing`. Record commands, log IDs, outcomes, limits and digest. The initial commit must include working verification scripts and passing required tests and pacing fixtures; there is no docs-only or missing-script waiver.
+3. A distinct nonauthor audits the grade. The nonauthor CTO authorizes the exact patch, digest and subject/body only after all required gates pass. The Vision Guardian also signs scope/experience changes and every milestone. Register approvals and resolve any blocker before opening the draft.
+4. Use the session's selective commit API: `d = await commit.draft()`, inspect the exact selection with `await d.diff()`, and call `await d.commit(subject, body)` only if the selected patch matches the frozen candidate exactly. Do not stage with plain Git or skip hooks. On drift, abandon the draft and restart review on a new digest.
+5. Give a nonauthor reviewer the resulting commit SHA and frozen digest for confirmation of the committed patch. Block the next commit or milestone until that confirmation is recorded. Commit authorization is not authorization to distribute.

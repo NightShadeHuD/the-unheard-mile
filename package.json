@@ -1,0 +1,31 @@
+{
+  "name": "coast-beneath-our-tongues",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/src/desktop/main.js",
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "npm@12.2.3",
+  "scripts": {
+    "format:check": "prettier --check package.json package-lock.json tsconfig.json eslint.config.mjs vite.config.mjs README.md CHANGELOG.md src tests",
+    "lint": "eslint src tests",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && vite build",
+    "start": "electron .",
+    "test": "node --test dist/tests/simulation.test.js dist/tests/oracle.test.js dist/tests/save.test.js dist/tests/authority.test.js dist/tests/bridge.test.js",
+    "test:pacing": "node --test dist/tests/pacing.test.js",
+    "pace": "node dist/src/tools/pacing.js",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm run test && npm run test:pacing"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@typescript-eslint/parser": "8.74.0",
+    "electron": "45.5.0",
+    "eslint": "10.15.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.0"
+  }
+}

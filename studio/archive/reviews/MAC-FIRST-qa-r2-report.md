@@ -1,0 +1,508 @@
+
+
+
+
+
+
+
+**
+MAC
+-FIRST
+ R
+2
+ —
+ FAIL
+ verification
+,
+ 
+75
+/
+100
+.
+**
+ The
+ supplied
+ manifest
+ records
+ the
+ required
+ digest
+.
+ I
+ compared
+ the
+ records
+ but
+ did
+ not
+ independently
+ recom
+pute
+ SHA
+-
+256
+ over
+ the
+ two
+ inline
+ artifacts
+ and
+ the
+ resulting
+ manifest
+.
+ The
+ required
+ R
+2
+ digest
+ check
+ is
+ therefore
+ missing
+;
+ no
+ digest
+ mismatch
+ was
+ observed
+.
+
+
+|
+ Dimension
+ |
+ Score
+ |
+ Evidence
+ |
+
+|
+---
+|
+---
+:
+|
+---
+|
+
+|
+ Behavior
+ /
+ evidence
+ |
+ 
+30
+/
+30
+ |
+ Both
+ artifacts
+ require
+ finished
+ Apple
+-s
+il
+icon
+ art
+/audio
+/access
+ibility
+,
+ then
+ integration
+/re
+covery
+,
+ then
+ packaged
+ Mac
+ play
+/
+QA
+ and
+ fuller
+ milestone
+ review
+.
+ Windows
+/Linux
+ work
+ waits
+ for
+ the
+ user
+’s
+ hands
+-on
+ acceptance
+ of
+ readability
+ and
+ fun
+.
+ |
+
+|
+ Edge
+ /
+ verification
+ |
+ 
+0
+/
+25
+ |
+ All
+ 
+11
+ fixed
+-string
+ predicates
+ match
+ the
+ supplied
+ texts
+.
+ The
+ author
+ recorded
+ exit
+ 
+0
+ and
+ the
+ expected
+ success
+ line
+.
+ That
+ static
+ check
+ passes
+ on
+ the
+ supplied
+ evidence
+;
+ it
+ does
+ not
+ hash
+ the
+ candidate
+.
+ |
+
+|
+ Category
+ craft
+ |
+ 
+20
+/
+20
+ |
+ The
+ amendment
+ distinguishes
+ def
+erral
+ from
+ waiver
+:
+ both
+ Linux
+ floors
+ remain
+,
+ Intel
+ access
+ does
+ not
+ block
+ Apple
+-s
+il
+icon
+ play
+testing
+,
+ and
+ Intel
+ release
+ proof
+ and
+ signed
+ release
+ gates
+ remain
+ mandatory
+.
+ Approval
+ is
+ distinct
+ from
+ activation
+.
+ |
+
+|
+ Maintain
+ability
+ /
+ accessibility
+ |
+ 
+15
+/
+15
+ |
+ The
+ linked
+ registration
+ limits
+ the
+ change
+ to
+ two
+ artifacts
+ outside
+ the
+ accepted
+ payload
+.
+ Accessibility
+ and
+ pacing
+ targets
+ remain
+ intact
+;
+ the
+ user
+ retains
+ readability
+ acceptance
+.
+ No
+ product
+-quality
+ result
+ is
+ claimed
+.
+ |
+
+|
+ Trace
+ability
+ /
+ hand
+off
+ |
+ 
+10
+/
+10
+ |
+ The
+ hand
+off
+ specifies
+ both
+ paths
+,
+ order
+,
+ byte
+ format
+ and
+ final
+ LF
+.
+ The
+ transfer
+ distinguishes
+ the
+ author
+,
+ QA
+ pin
+ and
+ immutable
+ R
+1
+ record
+,
+ and
+ defines
+ the
+ post
+-com
+pletion
+ binding
+ checkpoint
+.
+ |
+
+
+**
+Binding
+ finding
+:**
+ The
+ hand
+off
+,
+ R
+2
+ transfer
+ and
+ supplied
+ manifest
+ output
+ agree
+ on
+ `
+096
+1
+ab
+496
+4
+df
+578
+4
+d
+46
+fb
+713
+c
+0
+f
+360
+875
+736
+e
+602
+2
+eb
+c
+7
+c
+8
+e
+324
+326
+269
+5
+be
+3
+e
+45
+`.
+ Agreement
+ between
+ records
+ is
+ not
+ an
+ independent
+ byte
+-level
+ result
+.
+ QA
+’s
+ own
+ future
+ receipt
+ is
+ **
+not
+**
+ a
+ missing
+ input
+.
+ After
+ completion
+,
+ reject
+ a
+ missing
+ or
+ wrong
+ `
+open
+ai
+-c
+od
+ex
+/g
+pt
+-
+6
+.
+2
+-as
+tra
+`
+ identity
+,
+ anything
+ other
+ than
+ one
+ final
+ normally
+ completed
+ assistant
+ event
+,
+ an
+ exact
+ UTF
+-
+8
+ report
+-h
+ash
+ mismatch
+,
+ or
+ frozen
+-input
+ drift
+.
+
+
+**
+Next
+ owner
+:**
+ Director
+ retains
+ terminal
+ hold
+ for
+ the
+ R
+2
+ record
+.
+ No
+ successor
+ review
+,
+ further
+ retry
+,
+ activation
+ or
+ product
+ work
+.
+
+
+

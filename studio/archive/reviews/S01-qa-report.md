@@ -1,0 +1,26 @@
+Decision: PASS  
+Total: 92.5/100
+
+**S01 headless only.** I ran the registered command once. The 15-file SHA-256 was `0b0377dea32d3cdae93565d0cfa663cd602a7f9d4be9a028a21b898c4e9fa431` both before and after verification. Node `v24.22.1`, npm `12.2.3`. Format, lint, typecheck, build, core/oracle **8/8**, and pacing **10/10** passed in the registered order; no skips. `S01-QA-VERIFY-EXIT 0`; wall time 2.34 s.
+
+**Independent findings**
+
+| Area | Evidence and judgment |
+|---|---|
+| Elapsed boundaries and rejection | `src/core/simulation.ts`, `run`: jumps to the earliest target, command, arrival, or affordable launch. It credits the preceding interval at the old rate, settles arrival and proof, drains tied human commands FIFO, then evaluates automation once. `tests/simulation.test.ts` distinguishes rejection from stopping time: seven rejected intents against a paid call leave the same state as ordinary advancement with no commands. Schedule validation precedes execution and permits ties but rejects past, descending, and beyond-target ticks. |
+| Exchange and exact state | Projection and commit use the same eligibility predicates. The tick-368 preview shows a busy carrier and three Marks; the tick-369 arrival makes the first press legal, not the second. The five-Mark alternative displays and consumes all five. Sounding clears the lower balances and dispatch, preserves discoveries and arrival counts, fits the Reed, and removes both previews. The wide-integer test asserts exact debit, due tick, yield, counter increment, and accrual against a 1,024-digit operand—not merely decimal formatting. |
+| Continuations and oracle | `advance` and `beginAdvance` share `run`. The budget counts boundaries, not commands; it cannot split an arrival from human actions or automation at that tick. `tests/oracle.test.ts::slow` advances one tick at a time with its own prices, gates, and dispatch logic. Golden, 24 delayed completions, and 32 conflicting schedules compare **full state, ordered outcomes, events, and both rollups** across direct jumps, time partitions, and bounded continuations. All six rejection reasons were exercised. |
+| Fallback and proof | The manual tie, same-policy reselection, policy switch, and Off-in-transit cases distinguish a paid call’s **launch source** from the policy active at arrival. Manual delivery cannot prove a bank; Off cannot cancel a paid call. Both proof orders acknowledge once, including a switch after four post-Chart Understep Marks. The tick-860 and tick-970 restorations compare cloned in-memory state with direct advancement; neither is disk-restart evidence. |
+| CLI fixtures | The passing pacing tests spawned the compiled CLI and parsed its stdout. They asserted Stencils at **92/196 s**, Chart at **196 s**, proofs at **220/266 s**, one acknowledgement, and a new paid Understep call due at **272 s**. At **1 h / 24 h / 7 d**, they asserted **199 / 4,799 / 33,599** new Understep arrivals and Marks, no Windowline arrivals, zero Echoes, and a carrier due in 24 ticks. The seven-day case compared partitioned and bounded execution; its **43.04 ms** test duration is not a desktop replay benchmark. |
+
+**Low — borrowed state at the continuation boundary.** [INFERENCE] `continueFrom` closes over the same `transition.state` it returns, and `project` exposes that state’s `proof` and `arrivals` records by reference. For example, a JavaScript caller that writes `project(slice.state).proof.delivered.windowline = true` before resuming would change the proof history the next slice consumes. The TypeScript interface is readonly, and the core documents stable inputs; I found no violation by the registered callers. This is a maintainability deduction, not observed nondeterminism. The README warns about schedule lifetime but should make the returned-state and projection ownership constraint equally explicit.
+
+| Rubric dimension | Award | Basis |
+|---|---:|---|
+| Behavior / evidence fidelity | 30/30 | Frozen reducer, projection, and CLI outcomes agree with registered fixtures. |
+| Edge cases and verification strength | 25/25 | Independent tick oracle, conflicting actions, both proof orders, exact arithmetic, and slice equivalence. |
+| Category craft | 20/20 | One host-independent economy engine; pacing adapter does not reimplement it. |
+| Maintainability / accessibility | 7.5/15 | Borrowed-state constraint above. No desktop accessibility credit claimed or deducted. |
+| Traceability / handoff | 10/10 | Matching pre/post digest, append-only registration correction, distinct author `openai-codex/gpt-6.2-sol` and QA `openai-codex/gpt-6.2-astra`, observed check receipt, explicit scope. |
+
+Thresholds: **≥90/100**, at least half in every dimension, and no hard failure. All met. The author’s install, earlier verification attempts, and standalone CLI runs remain author evidence; my execution was the single registered command, including its CLI child tests. Desktop persistence, codec, replay clocks/cap, durable atomicity, network isolation, packaging, platforms, accessibility, and human pacing remain unverified and unwaived. No grade audit, ownership transfer, commit, or next-stage authorization.

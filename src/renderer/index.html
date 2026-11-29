@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Coast Beneath Our Tongues</title>
+    <script type="module" src="/chapter.ts"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>The Coast Beneath Our Tongues</h1>
+        <p>The earhouse · Understep and Windowline</p>
+      </header>
+      <p id="status" role="status">Opening the earhouse…</p>
+      <div class="opening-grid">
+        <section id="journal" aria-labelledby="journal-title" tabindex="0">
+          <h2 id="journal-title">Transcript and ledger</h2>
+          <ol>
+            <li>
+              Mara: “If you can hear me, put the kettle on. So I know which side
+              you're on.”
+            </li>
+            <li id="heard" hidden>The earhouse answers Mara's knock.</li>
+            <li id="understep" hidden>
+              Understep acknowledged: the stairwell knows the earhouse is awake.
+            </li>
+            <li id="windowline" hidden>
+              Windowline acknowledged: the farther relay is listening.
+            </li>
+            <li id="stencil" hidden>
+              Stencil stored. The dry print survives the working map.
+            </li>
+            <li id="chart" hidden>
+              Understep–Windowline Span Chart. Iona: “Tell Mara I kept her cup.”
+              Mara: “I thought you'd thrown it out.”
+            </li>
+            <li id="acknowledgement" hidden>
+              Both banks acknowledged the Dispatcher. The span is open in both
+              directions.
+            </li>
+          </ol>
+        </section>
+        <section aria-labelledby="objective-title" id="work" hidden>
+          <h2 id="objective-title">Next step</h2>
+          <p id="objective" aria-live="polite"></p>
+          <div id="work-summary">
+            <p id="balances"></p>
+            <p id="carrier"></p>
+            <p id="dispatch-status"></p>
+            <p id="proof"></p>
+            <p id="totals"></p>
+          </div>
+          <div id="controls" aria-label="Earhouse controls"></div>
+          <p id="feedback" role="status"></p>
+          <p id="absence" hidden></p>
+          <button type="button" id="retry" hidden>
+            Retry the same request
+          </button>
+          <button type="button" id="refresh" hidden>
+            Check current progress
+          </button>
+        </section>
+        <figure class="atlas">
+          <canvas
+            id="opening-atlas"
+            width="1200"
+            height="560"
+            aria-hidden="true"
+          ></canvas>
+          <figcaption id="atlas-caption">
+            The first knock is not yet on the working map.
+          </figcaption>
+        </figure>
+      </div>
+    </main>
+    <dialog id="exchange" aria-labelledby="exchange-title">
+      <h2 id="exchange-title"></h2>
+      <div class="exchange-preview">
+        <dl id="exchange-details"></dl>
+        <p id="exchange-reason"></p>
+      </div>
+      <div class="exchange-actions">
+        <button
+          type="button"
+          id="confirm"
+          aria-describedby="exchange-reason"
+        ></button>
+        <button type="button" id="back" autofocus>Back</button>
+      </div>
+    </dialog>
+  </body>
+</html>

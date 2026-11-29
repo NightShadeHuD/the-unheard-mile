@@ -1,0 +1,7 @@
+# B01-R1 — Registration and ownership transfer
+
+Director disposition: B01's independent [QA report](B01-qa-report.md) is **FAIL, 70/100**, confirmed as a defect in the authored policy, not a runtime failure. Report SHA-256: `34d36428aec4170b226c0c16cbc8ec1be214d3f6dbe042e2f9ffbd23e261b647`; see [QA provenance](B01-qa-provenance.md). Failed B01 payload SHA-256: `f32df08c898d50a74ea9d10b860fd6b387e9a909b0bcec11533d363f739a3c49` ([author handoff](B01-handoff.md)).
+
+The director authorizes one ownership transfer from QA & Grading Lead (`openai-codex/gpt-6.2-astra`), successor under the [B01-QA transfer](B01-qa-transfer.md), back to Studio Operations Lead (`openai-codex/gpt-6.2-sol`, actual author runtime), the sole owner of B01-R1. This supersedes the prior QA hold, not the historical result. No later transfer is authorized.
+
+Scope: change only `.omp/skills/cto-release/SKILL.md` in the ten-file payload. On macOS x64 and arm64, specify app signature verification (`codesign --verify --deep --strict <app>`), validation of the stapled DMG (`xcrun stapler validate <dmg>`), and Gatekeeper execution assessment of the app (`spctl --assess --type execute --verbose=4 <app>`). Preserve old registrations, handoffs and reports. Acceptance evidence: one post-edit static command/object check and one recomputed ten-file manifest whose sole changed entry is the CTO skill. Record observed evidence in a new superseding handoff outside the payload. Escalate any mismatch to the director. No QA, grade audit, core, Git or network action is authorized.

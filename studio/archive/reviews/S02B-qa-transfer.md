@@ -1,0 +1,5 @@
+# S02B — Independent QA transfer
+
+Director inspection authorizes one serial QA pass under [G02](G02-activation.md). Sole S02B ownership transfers from Systems `openai-codex/gpt-6.2-sol` ([freeze](S02B-handoff.md)) to QA pinned `openai-codex/gpt-6.2-astra` with low thinking; verify actual completed identity. Reserve root verify, immutable reads, installed dependencies read-only, generated dist/fixtures, npm logs and receipt appends exclusively.
+
+Bind payload `25a2893739db669b4a6e51ca05754ca9375ceef955fdf64991fc30c46a97940d` before and after one independent offline root `npm run verify` under installed Node 24. Review approved §4 Node authority: receipt timing, retry/current authority, rollback/cap, suspend/gating, import and atomic proof. Future wire adapter must encode negative net absence Echo delta as signed canonical decimal; do not pass the whole Publication through unsigned encodeWire. This is not a defect in the internal bigint. Preserve exact report, actual check evidence and provenance. No native proof, overlap, install, code edit, Git, project network or grade audit. Hold for director inspection.

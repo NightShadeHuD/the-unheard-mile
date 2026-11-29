@@ -1,0 +1,9 @@
+# A01-R1 — Opening viewport and slate correction
+
+Director-authorized targeted revision of A01 after inspection rejected its initial viewport composition and pre-Listen traced-room slate. Supersedes no historical receipt or evidence: preserve A01 handoff `studio/reviews/A01-handoff.md`, A01 PNGs and logs under their existing paths. A01 candidate digest was `c2032ee93212b183e26fc76f800ab21bb88a5612ad4f99d8f70e8fecda06abe1`.
+
+One serial author revision only; no QA transfer until director inspects R1. Expected author route `openai-codex/gpt-6-luna`; director validates actual completion. Then only distinct QA `openai-codex/gpt-6.2-astra` and CTO/Vision `openai-codex/gpt-6.1-sol` on the exact R1 freeze. No self-review, milestone, commit, release or platform claim.
+
+Bounded change: adjust only renderer opening markup/layout/projection-driven atlas as needed so Mara's semantic request and the actual Listen control are visible together in the first native viewport at 920×808 and 1280×720, ahead of or beside the decorative plate; keep the pre-Listen slate untraced and change its caption from projection state only after accepted Listen. Preserve keyboard focus and later layout; do not rewrite later art/beats or economy. No source/desktop/core/CSP/dependency changes.
+
+Proof after final edit: run the registered offline build+tests once; native visible Electron 45.5.0 isolated-app checks using loopback DevTools on the self-launched app and actual read/control inputs only. Capture viewport-bounded (never full-page) opening screenshots and assertions at both sizes, accepted Listen, and pointer plus keyboard completion through Fit a Reed. Attempt genuine 200% browser zoom only if available; otherwise state the limitation. Retain R1-only screenshots/logs under new `dist/a01-r1-*` paths, hash proof and ordered payload, then hold freeze for director inspection. Preserve all A01 evidence unchanged.

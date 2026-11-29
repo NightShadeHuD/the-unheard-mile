@@ -1,0 +1,12 @@
+# Changelog
+
+## Unreleased
+
+- Add the deterministic headless earhouse chapter through both Stencils, the Understep–Windowline Span Chart, and the Dispatcher acknowledgement from both banks.
+- Add exact pacing traces, bounded replay slices, and the pinned verification toolchain with independent one-tick oracle and pacing fixtures.
+- Add the v1 Node save codecs, portable import and export limits, and atomic two-slot recovery. Clarify the simulation's borrowed readonly references.
+- Add Node desktop authority for durable commands and retry, active checkpoints, bounded absence replay, lifecycle hooks, and confirmed portable import.
+- Add the local Electron chapter with sandboxed projection-driven controls, a transcript, exchange previews and native save menus.
+- Add an original projection-driven opening atlas for Listen → Fit a Reed, retaining the semantic transcript and controls; this is not final chapter art or audio.
+- Make the opening and chapter shell fit compact Mac viewports with a responsive, accessible layout.
+- Replace the pre-commit review process with one independent review per job and archive the old records and amendments.

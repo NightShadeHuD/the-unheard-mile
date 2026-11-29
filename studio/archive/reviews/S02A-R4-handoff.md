@@ -1,0 +1,9 @@
+# S02A-R4 — Author freeze
+
+[Registration](S02A-R4-registration.md); sole author Systems `openai-codex/gpt-6.2-sol` (trusted runtime; low effort), serial. Prior QA FAILs remain unchanged. Hold for director inspection; no reviewer, next phase, Git or network.
+
+Payload SHA-256 `8776f4843ad12e8c1d4a5a1a67b9fbd6dad8c88708c692e5558eb4b75cbd6ccb`. Hash exact bytes via `LC_ALL=C shasum -a 256` over the [R3 manifest paths](S02A-R3-handoff.md) in the same order with `studio/reviews/S02A-R4-registration.md` inserted immediately before `tests/save.test.ts`; hash those manifest lines including their LF. Product edits limited to `src/desktop/save-state.ts` and `tests/save.test.ts`; handoff and generated outputs excluded.
+
+`npm_config_offline=true npm run verify` passed on Node v24.22.1/npm 12.2.3, all six stages in order, 34/34 core/oracle/save and 10/10 pacing, no skips. `dist/s02a-r4-verify.log` SHA-256 `532077ad1e61d615034d1a0eaedafe9c054e70ba18d5a80f76c87e8412da7c9c`; final command including hashing took 3.20 s. Earlier attempts stopped at format then typecheck; neither graded the final files.
+
+`npm run test`: the rehashed settled manual Windowline at 12 Echoes with Favor enabled, no carrier and no proof rejects. Real Repeat and Favor suffixes round-trip in flight, at automated payment and after settlement; shaving one fitted tick off the 12-Echo settled floor rejects. The bound reserves the manual arrival; separately bounds each bank by feasible working totals, policy and required proof; bounds Favor Windowline fallback count by possible preferred settlements plus one; and deducts only net cost after transit credit for settled and live work. These conservative upper bounds on spending do not assert a unique history. Off behavior, schema, store, service and later gates are unchanged.

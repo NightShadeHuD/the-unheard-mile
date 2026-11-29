@@ -1,0 +1,243 @@
+:root {
+  color-scheme: light;
+  color: #f2e8d0;
+  background: #081521;
+  font:
+    100% / 1.5 system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+  background: #081521;
+}
+main {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 76rem;
+  min-block-size: 100vh;
+  margin-inline: auto;
+  padding: 0.75rem clamp(0.75rem, 2vw, 1.5rem);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 0.25rem;
+}
+header h1 {
+  margin-block: 0;
+  color: #fff4d8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+header p {
+  margin: 0.1rem 0 0.25rem;
+  color: #b5c1c0;
+}
+.atlas {
+  grid-area: atlas;
+  align-self: start;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #344754;
+  background: #0b1d2b;
+  box-shadow: 0 0.7rem 2rem #02091088;
+}
+.atlas canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 14rem;
+}
+.atlas figcaption {
+  padding: 0.35rem 0.6rem;
+  border-block-start: 1px solid #344754;
+  color: #c8c7b7;
+  font-size: 0.9rem;
+}
+#status {
+  margin: 0.15rem 0 0.35rem;
+  color: #dfd4b7;
+}
+.opening-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "journal work" "atlas work";
+  align-content: start;
+  align-items: start;
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  min-block-size: 0;
+}
+#journal {
+  grid-area: journal;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-block-size: clamp(12rem, calc(100vh - 26rem), 23rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #344754;
+  background: #0b1d2b;
+}
+#journal h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+}
+#journal ol {
+  margin: 0.2rem 0;
+  padding-inline-start: 1.35rem;
+}
+#journal li {
+  margin-block: 0.25rem;
+  overflow-wrap: anywhere;
+}
+#work {
+  grid-area: work;
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #53616a;
+  background: #0b1d2b;
+}
+#work[hidden] {
+  display: none;
+}
+#work h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+#objective {
+  margin: 0.05rem 0 0.15rem;
+}
+#work-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.2rem 0.6rem;
+}
+#work-summary p {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#work-summary p:empty {
+  display: none;
+}
+#balances {
+  grid-column: 1 / -1;
+}
+section {
+  border-block-start: 1px solid #53616a;
+  margin-block: 1rem;
+  padding-block-start: 0.5rem;
+}
+button {
+  font: inherit;
+  padding: 0.35rem 0.7rem;
+  color: #f7eedb;
+  border: 1px solid #a66c42;
+  border-radius: 0.2rem;
+  background: #173247;
+}
+button[aria-disabled="true"],
+button:disabled {
+  color: #c5c3b9;
+  border-color: #65727a;
+  background: #243440;
+}
+:focus-visible {
+  outline: 3px solid #f2bf67;
+  outline-offset: 3px;
+}
+#controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.25rem 0.6rem;
+  margin-block: 0.25rem;
+}
+#controls > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.4rem;
+  min-inline-size: 0;
+}
+#controls > div > button {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+#controls > div > span {
+  min-inline-size: 0;
+  flex: 1 1 8rem;
+  overflow-wrap: anywhere;
+}
+#controls > div[hidden] {
+  display: none;
+}
+dialog {
+  max-inline-size: min(34rem, 85vw);
+  max-block-size: 80vh;
+  overflow: hidden;
+  color: #f2e8d0;
+  border: 1px solid #a66c42;
+  background: #102331;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog .exchange-preview {
+  min-block-size: 0;
+  overflow: auto;
+}
+dialog .exchange-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block-start: 0.5rem;
+  background: #102331;
+}
+dialog::backdrop {
+  background: #020910bb;
+}
+dt {
+  font-weight: bold;
+}
+dd {
+  margin-inline-start: 1rem;
+  overflow-wrap: anywhere;
+}
+p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 46rem) {
+  main {
+    display: block;
+    padding: 0.75rem;
+  }
+  .opening-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "work" "journal" "atlas";
+  }
+  #journal {
+    max-block-size: min(12rem, 32vh);
+  }
+  #controls,
+  #work-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #balances {
+    grid-column: 1;
+  }
+  .atlas figcaption {
+    font-size: 0.9rem;
+  }
+}

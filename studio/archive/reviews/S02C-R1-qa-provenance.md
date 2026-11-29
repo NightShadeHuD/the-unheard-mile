@@ -1,0 +1,7 @@
+# S02C-R1 QA provenance
+
+[Transfer](S02C-R1-qa-transfer.md); serial under G02. Payload f7be5f5a06fb835d2d1964c342506baf451652ebff08b4c1d30445f4167f95eb matched before and after. omp -p --mode json --no-session --no-tools --tools read,bash --no-extensions --no-skills --no-rules --no-context-files --no-title --no-judge --no-spotlight --no-prewalk --no-pty --offline --auto-approve --model openai-codex/gpt-6.2-astra --thinking low
+
+Completed message_end role assistant, stop stop, provider openai-codex, model gpt-6.2-astra; event-line SHA-256 86495a5aea6884ec4186469f78e3d4ab7e17e1adec94b3f95bb0ee5a45fb160e excluding separator. All 4 assistant segments matched pin distinct from author openai-codex/gpt-6.2-sol. Route exit 0, prompt SHA-256 3b5dabb99a840bb4751827c137f3cc6b860d8d2d7e116429af8c3e9a3061dcfc. One exact synchronous Bash invocation. [Checks](S02C-R1-qa-local-checks.md) SHA-256 faad181dfeffd0146b175e68821137ea692954153b400279f6e72ac14dac4fbb; verify exit 0. [Exact report](S02C-R1-qa-report.md) SHA-256 f7c4a9af1172a28841c281ca35f13a2dd56966b43c2ccdae27370e33eabd44f0; saved bytes matched extracted text. Author UI transcript dist/s02c-r1-native.log independently hash-bound at 930b064a55506c9e79e9a9e995136372b01a32b422c5723e6448238bc5f6828e and provided to QA, not rerun.
+
+**PASS — 100/100.** QA holds for director inspection; no grade, frozen edits, install, Git, project network, physical suspend or packaged acceptance.

@@ -1,0 +1,7 @@
+# MAC-FIRST — QA R1 provenance and terminal hold
+
+Director authorized one corrected QA pass after QA FAIL 0/100; immutable prior report/provenance remain. Candidate digest `0961ab4964df5784d46fb713c0f360875736e6022ebc7c8e3243262695be3e45` unchanged. R1 prompt was assembled from exact amendment, registration, handoff, QA transfer, ledger rule 13 and rubric 17–27, author identity, static and ordered manifest outputs; presence checks passed before launch. Prompt SHA-256: `7ea8381722c72c05889bd479ec40f6efd41eddd50902ce545f03ac2bcf1b0a9a`.
+
+CLI route: `omp -p --mode json --no-session --no-tools --no-extensions --no-skills --no-rules --no-context-files --no-title --no-judge --no-spotlight --no-prewalk --offline --thinking low --model openai-codex/gpt-6.2-astra`; process exit 0, completed assistant event provider `openai-codex`, model `gpt-6.2-astra`, stop reason `stop`. Exact response text stored in [R1 report](MAC-FIRST-qa-r1-report.md), UTF-8 byte length 2181, no added final newline; SHA-256 `cd9d98172584ca6772cf7ccc0a5f125ed3da86380405a85f079bc87be5ea00fb`.
+
+R1 returns **FAIL, 90/100**: behavior 30, edge/verification 25, category 20, maintainability/accessibility 15, traceability 0. Hard failure: no trusted QA completed-event runtime receipt was supplied to the reviewer; traceability below 5/10. It acknowledges candidate digest/manifest matching, no stale mismatch, and explicitly says stop, no retry, CTO, activation or product-stage authorization. Do not transfer ownership or run later passes.

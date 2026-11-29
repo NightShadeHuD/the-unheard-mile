@@ -1,0 +1,7 @@
+# S02A-R3 QA provenance
+
+[Registered transfer](S02A-R3-qa-transfer.md); serial under G02. Prior attempt exited 1 without recoverable verified evidence. Authorized resume used the exact pin with --thinking low, exit 0. Final message_end: role assistant, stop stop, provider openai-codex, model gpt-6.2-astra; exact event line SHA-256 2f26c67360149c4e19b3688910dd7a4113c97cc6f92ccad778ae64c85c55969a (excluding separator). All 4 assistant segments matched the pin, distinct from author openai-codex/gpt-6.2-sol. Prompt SHA-256 690b1978f6252da396596285cec91bc5ad80fc2a2430ec82e72a26533a4542d1. One exact synchronous Bash call; command and trace validation true.
+
+Payload bf63c06d822ef235dfcd8ff173cd9740519598cb9e3b331fa0cd6ab490f4873e matched before and after. [Actual checks](S02A-R3-qa-local-checks.md) SHA-256 7cc599faa8084220811a638e7ff742613fc46a165229a938063f26091506a72f; verify exit 0, 34/34 plus 10/10, no skips. [Exact report](S02A-R3-qa-report.md) SHA-256 6762a027e282253288ebed884ef8553f137b1383f72e163a1e57c63610f5bc5d, stored bytes matched extracted final text without normalization.
+
+**FAIL — 25/100.** Static inference: enabled-policy settled Windowline at 12 Echoes can pass despite no carrier or proof accounting for a later payment after 24-Echo transit accrual. QA holds for director inspection. No payload edits, install, Git, project remote work, or later grade; later proof remains unwaived.
