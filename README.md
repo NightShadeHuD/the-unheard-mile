@@ -15,6 +15,10 @@ npm run --silent pace -- --scenario steady-understep --seconds 3600
 
 After building, `npm start` opens the actual Electron chapter. Use the native **File** menu to import, export, or back up a blocked profile. Import requires separate confirmation; it does not replay time from the selected file.
 
+## Build the local Apple silicon app
+
+Run `npm run verify`, then `npm run package:mac` to build an unsigned arm64 `.app` directory. The packaging script compiles its files before packaging. Open the generated app under `dist/package/mac-arm64/` to play; this local package does not sign, publish, or install into Applications. It packages only compiled desktop/core code, the actual renderer bundle, and the app manifest—not tests or player data.
+
 The tutorial trace shows the first **Press a Stencil** at 92 seconds, the second and **Sound the Span** at 196, and the two-bank acknowledgement at 266. Trace boundary and launch-arrival timestamps are decimal ticks relative to **Listen**; in the steady fixture, milestone timestamps are relative to the Chart. The final projection uses absolute simulation ticks, with relative remaining durations. Four ticks equal one second. Echo amounts are integer millionths; Marks, Stencils and arrival counts are integers. The CLI prints all bigint quantities as exact decimal strings.
 
 `npm run verify` checks formatting, lint, types, compilation and the Chromium-targeted Vite bundle, then runs core, save and pacing checks. Build output is under `dist/`.

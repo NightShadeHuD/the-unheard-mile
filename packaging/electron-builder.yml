@@ -1,0 +1,19 @@
+appId: org.coastbeneathourtongues.game
+productName: The Coast Beneath Our Tongues
+directories:
+  output: dist/package
+npmRebuild: false
+files:
+  - dist/src/desktop/**
+  - dist/src/core/**
+  - dist/renderer/**
+  - package.json
+  - "!dist/tests/**"
+  - "!**/*.map"
+mac:
+  identity: null
+  target:
+    - target: dir
+      arch:
+        - arm64
+  category: public.app-category.games

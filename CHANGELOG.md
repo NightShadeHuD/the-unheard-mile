@@ -16,3 +16,4 @@
 - Make the opening and chapter shell fit compact Mac viewports with a responsive, accessible layout.
 - Replace the pre-commit review process with one independent review per job and archive the old records and amendments.
 - Replace the studio queue with the current product checkpoint and next milestone.
+- Add pinned local Apple silicon app packaging for packaged chapter play.
